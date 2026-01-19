@@ -37,7 +37,7 @@ jobs:
       - name: Check if draft release exists
         id: check_draft
         env:
-          GH_TOKEN: ${{ secrets.WORKFLOW_SECRET }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG_NAME="${{ steps.version.outputs.TAG_NAME }}"
               echo "=== 原始返回 ==="

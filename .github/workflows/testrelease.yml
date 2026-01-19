@@ -37,7 +37,7 @@ jobs:
       - name: Check if draft release exists
         id: check_draft
         env:
-          GH_TOKEN: ${{ secrets.WORKFLOW_SECRET }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG_NAME="${{ steps.version.outputs.TAG_NAME }}"
           DRAFT_EXISTS=$(gh release list --repo ${{ github.repository }} --json tagName,isDraft --jq ".[] | select(.tagName == \"$TAG_NAME\" and .isDraft == true) | .tagName")
