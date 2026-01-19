@@ -37,7 +37,7 @@ jobs:
       - name: Check if draft release exists
         id: check_draft
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.WORKFLOW_SECRET }}
         run: |
           TAG_NAME="${{ steps.version.outputs.TAG_NAME }}"
           DRAFT_EXISTS=$(gh release list --repo ${{ github.repository }} --json tagName,isDraft --jq ".[] | select(.tagName == \"$TAG_NAME\" and .isDraft == true) | .tagName")
@@ -72,7 +72,7 @@ jobs:
   #       uses: rhysd/changelog-from-release/action@v3
   #       with:
   #         file: CHANGELOG.md
-  #         github_token: ${{ secrets.GITHUB_TOKEN }}
+  #         github_token: ${{ secrets.WORKFLOW_SECRET }}
   #         args: '-l 2 -d=true -p=true -i=^v0\.1\.[1-8]$ -c'
   #         header: |
   #           # 📝 更新日志
@@ -87,7 +87,7 @@ jobs:
   #     - name: Update README changelog
   #       run: python ./template-repo/scripts/update_readme_changelog.py
   #       env:
-  #         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  #         GITHUB_TOKEN: ${{ secrets.WORKFLOW_SECRET }}
 
   #     - name: Upload updated files as artifacts
   #       uses: actions/upload-artifact@v6
