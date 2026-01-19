@@ -6,7 +6,7 @@
 import json
 import os
 import re
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from typing import Optional
 from urllib.request import Request, urlopen
 
@@ -61,12 +61,30 @@ def format_release_content(release: dict, is_prerelease: bool = False) -> str:
     body = release["body"] or ""
     tag_name = release["tag_name"]
     html_url = release["html_url"]
-    published_at = release["published_at"]
 
-    # 解析发布日期，转换为 YYYY-MM-DD 格式
-    publish_date = datetime.fromisoformat(published_at.replace("Z", "+00:00")).strftime(
-        "%Y-%m-%d"
-    )
+    # 有些 release（例如 draft）可能没有 published_at，回退到 created_at
+    published_at = release.get("published_at") or release.get("created_at")
+
+    # 解析发布日期，转换为 YYYY-MM-DD 格式（按北京时间 GMT+8）
+    publish_date = ""
+    if published_at:
+        # 尝试解析 ISO 格式并处理 Z 为 +00:00
+        try:
+            dt = datetime.fromisoformat(published_at.replace("Z", "+00:00"))
+        except Exception:
+            # 兜底解析（若格式不符合 fromisoformat），假定无时区并当作 UTC
+            try:
+                dt = datetime.strptime(published_at, "%Y-%m-%dT%H:%M:%S")
+                dt = dt.replace(tzinfo=timezone.utc)
+            except Exception:
+                dt = None
+
+        if dt is not None:
+            # 转换到 GMT+8
+            dt = dt.astimezone(timezone(timedelta(hours=8)))
+            publish_date = dt.strftime("%Y-%m-%d")
+    else:
+        publish_date = ""
 
     # 构建 GitHub 链接
     repo_url = html_url.rsplit("/", 2)[0]  # 获取仓库 URL
