@@ -40,9 +40,6 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG_NAME="${{ steps.version.outputs.TAG_NAME }}"
-              echo "=== 原始返回 ==="
-          gh release list --json tagName,isDraft
-          echo "=== 过滤后 ==="
           DRAFT_EXISTS=$(gh release list --json tagName,isDraft --jq ".[] | select(.tagName == \"$TAG_NAME\" and .isDraft == true) | .tagName")
           if [ -z "$DRAFT_EXISTS" ]; then
             echo "错误: 标签 $TAG_NAME 对应的草稿发布不存在，请先在 GitHub 上创建草稿发布"
@@ -88,7 +85,7 @@ jobs:
           push: false    # 禁用自动推送
 
       - name: Update README changelog
-        run: python ./template-repo/scripts/update_readme_changelog.py
+        run: python ./template-repo/.github/scripts/update_readme_changelog.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

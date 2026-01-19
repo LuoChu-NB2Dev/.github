@@ -85,7 +85,7 @@ jobs:
   #         push: false    # 禁用自动推送
 
   #     - name: Update README changelog
-  #       run: python ./template-repo/scripts/update_readme_changelog.py
+  #       run: python ./template-repo/.github/scripts/update_readme_changelog.py
   #       env:
   #         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
