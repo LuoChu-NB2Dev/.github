@@ -141,7 +141,7 @@ def update_readme_changelog(
 
 
 def main():
-    repo = "LuoChu-NB2Dev/nonebot-plugin-noadpls"
+    repo = os.getenv("github.repository")
     readme_path = "README.md"
     token = os.getenv("GITHUB_TOKEN")
 
@@ -150,6 +150,8 @@ def main():
 
     releases = get_github_releases(repo, token)
     latest_release, latest_prerelease = find_latest_releases(releases, include_drafts)
+
+    print(readme_path, latest_release, latest_prerelease)
 
     update_readme_changelog(readme_path, latest_release, latest_prerelease)
 
