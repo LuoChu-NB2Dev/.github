@@ -141,9 +141,11 @@ def update_readme_changelog(
 
 
 def main():
-    repo = os.getenv("github.repository")
+    repo = os.getenv("REPO")
     readme_path = "README.md"
     token = os.getenv("GITHUB_TOKEN")
+
+    print(repo)
 
     # 检查是否在发布工作流中，如果是则包含草稿版本
     include_drafts = os.getenv("GITHUB_WORKFLOW") == "Release"

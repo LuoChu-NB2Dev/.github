@@ -88,6 +88,7 @@ jobs:
         run: python ./template-repo/.github/scripts/update_readme_changelog.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
 
       - name: Upload updated files as artifacts
         uses: actions/upload-artifact@v6
